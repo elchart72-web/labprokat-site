@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ t('users') }}{% endblock %}
+{% block body %}
+<h1>{{ t('users') }}</h1>
+<div class="tbl"><table>
+<tr><th>{{ t('full_name') }}</th><th>{{ t('group') }}</th><th>{{ t('email') }}</th><th>{{ t('role') }}</th></tr>
+{% for u in rows %}<tr><td>{{ u.full_name }}</td><td>{{ u.group_code or '' }}</td><td>{{ u.email }}</td>
+<td>{% if u.id != me.id %}<form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="user_id" value="{{ u.id }}">
+<select name="role">{% for r in ['student','lab','admin'] %}<option value="{{ r }}" {{ 'selected' if u.role==r }}>{{ t('r_' ~ r) }}</option>{% endfor %}</select>
+<button class="btn small">{{ t('save') }}</button></form>{% else %}{{ t('r_' ~ u.role) }}{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

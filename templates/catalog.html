@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ t('catalog') }}{% endblock %}
+{% block body %}
+<h1>{{ t('catalog') }}</h1>
+<form class="search" method="get">
+  <input name="q" value="{{ q }}" placeholder="{{ t('search_ph') }}" aria-label="{{ t('search') }}">
+  <select name="cat" aria-label="{{ t('category') }}"><option value="">{{ t('category') }}: —</option>
+    {% for c in cats %}<option {{ 'selected' if c==cat }}>{{ c }}</option>{% endfor %}</select>
+  <button class="btn">{{ t('search') }}</button>
+</form>
+{% if not me %}<p class="note">{{ t('demo_note') }}</p>{% endif %}
+{% if items %}
+<div class="grid">
+  {% for e in items %}
+  <a class="tile" href="{{ url_for('equipment_page', eq_id=e.id) }}">
+    <span class="cat">{{ e.category }}</span>
+    <strong>{{ name(e) }}</strong>
+    <span class="desc">{{ e.description }}</span>
+    <span class="stock {{ 'zero' if e.free_today < 1 }}">{{ t('available_today') }}: {{ e.free_today }} / {{ e.quantity }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}<div class="card">{{ t('found_none') }}</div>{% endif %}
+{% endblock %}

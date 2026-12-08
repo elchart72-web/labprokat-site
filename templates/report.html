@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ t('report') }}{% endblock %}
+{% block body %}
+<h1>{{ t('report') }}</h1>
+{% if months %}<div class="tbl"><table>
+<tr><th>{{ t('month') }}</th><th>{{ t('issued_count') }}</th><th>{{ t('returned_count') }}</th><th>{{ t('overdue_count') }}</th><th>{{ t('lost_count') }}</th></tr>
+{% for m, s in months %}<tr><td>{{ m[5:] }}.{{ m[:4] }}</td><td>{{ s.issued }}</td><td>{{ s.returned }}</td><td>{{ s.overdue }}{% if s.issued %} ({{ (100*s.overdue/s.issued)|round|int }}%){% endif %}</td><td>{{ s.lost }}</td></tr>{% endfor %}
+</table></div>{% else %}<div class="card">{{ t('nothing') }}</div>{% endif %}
+{% endblock %}

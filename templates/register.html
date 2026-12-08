@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ t('register') }}{% endblock %}
+{% block body %}
+<div class="narrow card">
+<h1>{{ t('register') }}</h1>
+<form method="post" class="form"><input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('full_name') }}<input name="full_name" required maxlength="120"></label>
+  <label>{{ t('group') }}<input name="group_code" maxlength="40"></label>
+  <label>{{ t('email') }}<input type="email" name="email" required autocomplete="username"></label>
+  <label>{{ t('password') }}<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+  <label class="check"><input type="checkbox" name="consent" required> {{ t('consent') }}</label>
+  <button class="btn">{{ t('register') }}</button>
+</form>
+</div>
+{% endblock %}

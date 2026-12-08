@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: "${PGPASSWORD:-labprokat}", POSTGRES_DB: labprokat }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  web:
+    image: "ghcr.io/${REPO:-labprokat/labprokat}:${TAG:-latest}"
+    build: .
+    environment:
+      DATABASE_URL: "postgresql://postgres:${PGPASSWORD:-labprokat}@db:5432/labprokat"
+      SECRET_KEY: "${SECRET_KEY:?SECRET_KEY керек}"
+      HTTPS: "1"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [db]
+volumes:
+  pgdata:

@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block title %}{{ t('lab_desk') }}{% endblock %}
+{% block body %}
+<h1>{{ t('lab_desk') }}</h1>
+<div class="kpis">
+  <div><b>{{ booked|length }}</b>{{ t('today_bookings') }}</div>
+  <div><b>{{ issued|length }}</b>{{ t('issued_now') }}</div>
+  <div class="{{ 'bad' if overdue }}"><b>{{ overdue|length }}</b>{{ t('overdue') }}</div>
+  <div><a class="btn" href="{{ url_for('equipment_form') }}">+ {{ t('add_equipment') }}</a></div>
+</div>
+
+{% if overdue %}
+<h2>{{ t('overdue') }}</h2>
+<div class="tbl"><table>
+<tr><th>{{ t('student') }}</th><th>{{ t('equipment') }}</th><th>{{ t('due') }}</th><th></th></tr>
+{% for r in overdue %}<tr class="late"><td>{{ r.full_name }} · {{ r.group_code or '' }}<br><span class="muted">{{ r.email }}</span></td><td>{{ name(r) }}</td><td>{{ fmt_date(r.due_date) }} (+{{ r.late_days }} {{ t('days_short') }})</td><td></td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+<h2>{{ t('today_bookings') }}</h2>
+{% if booked %}<div class="tbl"><table>
+<tr><th>{{ t('student') }}</th><th>{{ t('equipment') }}</th><th>{{ t('dates') }}</th><th>{{ t('issue') }}</th></tr>
+{% for r in booked %}<tr><td>{{ r.full_name }} · {{ r.group_code or '' }}</td><td>{{ name(r) }}</td><td>{{ fmt_date(r.date_from) }} – {{ fmt_date(r.date_to) }}</td>
+<td><form method="post" action="{{ url_for('issue', bid=r.id) }}" class="row"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<input type="date" name="due_date" title="{{ t('issue_due_hint') }}" aria-label="{{ t('due') }}"><button class="btn small">{{ t('issue') }}</button></form></td></tr>{% endfor %}
+</table></div>{% else %}<div class="card">{{ t('nothing') }}</div>{% endif %}
+
+<h2>{{ t('issued_now') }}</h2>
+{% if issued %}<div class="tbl"><table>
+<tr><th>{{ t('student') }}</th><th>{{ t('equipment') }}</th><th>{{ t('due') }}</th><th>{{ t('return') }} / {{ t('lost') }}</th></tr>
+{% for r in issued %}<tr><td>{{ r.full_name }} · {{ r.group_code or '' }}</td><td>{{ name(r) }}</td><td>{{ fmt_date(r.due_date) }}</td>
+<td><form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<input name="note" placeholder="{{ t('condition') }}" aria-label="{{ t('condition') }}">
+<button class="btn small" formaction="{{ url_for('return_', bid=r.id) }}">{{ t('return') }}</button>
+<button class="btn small danger" formaction="{{ url_for('lost', bid=r.id) }}">{{ t('lost') }}</button></form></td></tr>{% endfor %}
+</table></div>{% else %}<div class="card">{{ t('nothing') }}</div>{% endif %}
+
+<h2>{{ t('walkin') }}</h2>
+<form method="post" action="{{ url_for('walkin') }}" class="card form row wrap">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('student') }}<select name="student_id" required>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} · {{ s.group_code or '' }}</option>{% endfor %}</select></label>
+  <label>{{ t('equipment') }}<select name="equipment_id" required>{% for e in items %}<option value="{{ e.id }}">{{ name(e) }}</option>{% endfor %}</select></label>
+  <label>{{ t('due') }}<input type="date" name="due_date" required value="{{ default_due.isoformat() }}"></label>
+  <button class="btn">{{ t('issue') }}</button>
+</form>
+{% endblock %}

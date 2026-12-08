@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ t('add_equipment') if not e else t('edit') }}{% endblock %}
+{% block body %}
+<h1>{{ t('add_equipment') if not e else t('edit') }}</h1>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('name_kk') }}<input name="name_kk" required value="{{ e.name_kk if e }}"></label>
+  <label>{{ t('name_ru') }}<input name="name_ru" required value="{{ e.name_ru if e }}"></label>
+  <label>{{ t('category') }}<input name="category" required value="{{ e.category if e }}"></label>
+  <label>{{ t('description') }}<textarea name="description" rows="3">{{ e.description if e }}</textarea></label>
+  <label>{{ t('inv') }}<input name="inv_number" value="{{ e.inv_number if e }}"></label>
+  <label>{{ t('quantity') }}<input type="number" min="0" name="quantity" required value="{{ e.quantity if e else 1 }}"></label>
+  <button class="btn">{{ t('save') }}</button>
+</form>
+{% endblock %}

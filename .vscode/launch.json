@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ЛабПрокат (Flask)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "envFile": "${workspaceFolder}/.env",
+      "env": { "DEBUG": "1" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

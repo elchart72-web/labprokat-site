@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ t('my_bookings') }}{% endblock %}
+{% block body %}
+<h1>{{ t('my_bookings') }}</h1>
+{% if rows %}
+<div class="tbl"><table>
+<tr><th>{{ t('equipment') }}</th><th>{{ t('dates') }}</th><th>{{ t('due') }}</th><th>{{ t('status') }}</th><th>{{ t('actions') }}</th></tr>
+{% for r in rows %}
+<tr><td>{{ name(r) }}</td><td>{{ fmt_date(r.date_from) }} – {{ fmt_date(r.date_to) }}</td><td>{{ fmt_date(r.due_date) }}</td>
+<td><span class="pill {{ r.status }}">{{ t('st_' ~ r.status) }}</span></td>
+<td>{% if r.status == 'booked' %}<form method="post" action="{{ url_for('cancel', bid=r.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn ghost small">{{ t('cancel') }}</button></form>{% endif %}</td></tr>
+{% endfor %}
+</table></div>
+{% else %}<div class="card">{{ t('nothing') }}</div>{% endif %}
+{% endblock %}

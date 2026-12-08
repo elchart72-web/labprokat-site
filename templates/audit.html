@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ t('audit') }}{% endblock %}
+{% block body %}
+<h1>{{ t('audit') }}</h1>
+<div class="tbl"><table>
+<tr><th>{{ t('when') }}</th><th>{{ t('who') }}</th><th>{{ t('what') }}</th><th>{{ t('object') }}</th><th></th></tr>
+{% for a in rows %}<tr><td>{{ fmt_ts(a.created_at) }}</td><td>{{ a.full_name or '—' }}</td><td><code>{{ a.action }}</code></td><td>{{ a.object_type or '' }} #{{ a.object_id or '' }}</td><td class="muted">{{ a.details or '' }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

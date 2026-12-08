@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}{{ name(e) }}{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('catalog') }}">← {{ t('catalog') }}</a></p>
+<div class="two">
+  <div class="card">
+    <span class="cat">{{ e.category }}</span>
+    <h1>{{ name(e) }}</h1>
+    <p>{{ e.description }}</p>
+    <p class="muted">{{ t('inv') }}: {{ e.inv_number }} · {{ t('quantity') }}: {{ e.quantity }}</p>
+    {% if me and me.role in ('lab','admin') %}
+      <a class="btn ghost" href="{{ url_for('equipment_form', eq_id=e.id) }}">{{ t('edit') }}</a>
+      <form method="post" action="{{ url_for('archive', eq_id=e.id) }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn ghost">{{ t('archive') }}</button></form>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>{{ t('book') }}</h2>
+    {% if me and me.role == 'student' %}
+    <form method="post" action="{{ url_for('book', eq_id=e.id) }}" class="form">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <label>{{ t('date_from') }}<input type="date" name="date_from" required min="{{ today.isoformat() }}" value="{{ today.isoformat() }}"></label>
+      <label>{{ t('date_to') }}<input type="date" name="date_to" required min="{{ today.isoformat() }}" value="{{ today.isoformat() }}"></label>
+      <button class="btn">{{ t('book') }}</button>
+    </form>
+    {% elif not me %}<p><a class="btn" href="{{ url_for('login', next=request.path) }}">{{ t('login') }}</a></p>{% endif %}
+  </div>
+</div>
+<div class="card">
+  <h2>{{ t('availability') }}</h2>
+  <div class="cal">
+    {% for d, n in free.items() %}
+    <div class="day {{ 'zero' if n < 1 else ('low' if n < 2 else '') }}"><span>{{ d.strftime('%d.%m') }}</span><b>{{ n }}</b></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
