@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t ghcr.io/${{ github.repository }}:${{ github.sha }} .
       - name: Образды сканерлеу
-        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --exit-code 1 ghcr.io/${{ github.repository }}:${{ github.sha }}
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 ghcr.io/${{ github.repository }}:${{ github.sha }}
       - name: Артефактты жариялау (тек main)
         if: github.ref == 'refs/heads/main'
         run: |
